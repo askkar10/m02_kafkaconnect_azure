@@ -1,0 +1,21 @@
+{
+  "name": "azure-source-expedia-v2",
+  "config": {
+    "connector.class": "io.confluent.connect.azure.blob.storage.AzureBlobStorageSourceConnector",
+    "tasks.max": "1",
+    "topics": "expedia",
+    "azblob.account.name": "...",
+    "azblob.account.key": "...",
+    "azblob.container.name": "data",
+    "format.class": "io.confluent.connect.azure.blob.storage.format.avro.AvroFormat",
+    "confluent.topic.replication.factor": "1",
+    "confluent.topic.bootstrap.servers": "kafka:9092",
+    "topics.dir": "topics",
+    "transforms": "maskDate",
+    "transforms.maskDate.type": "org.apache.kafka.connect.transforms.MaskField$Value",
+    "transforms.maskDate.fields": "date_time",
+    "transforms.maskDate.replacement": "0000-00-00 00:00:00",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schemaregistry.confluent.svc.cluster.local:8081"
+  }
+}
